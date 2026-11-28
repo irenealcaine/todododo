@@ -46,15 +46,20 @@ export function AuthForm({ onGuest }) {
     <div className="auth-form">
       <h2 className="block text-sm font-medium text-gray-200 mb-2">{isLogin ? "Sign In" : "Register"}</h2>
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+        <label htmlFor="auth-email" className="sr-only">Email</label>
         <input
+        id="auth-email"
         className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-600"
           type="email"
           placeholder="Email"
           value={email}
           onChange={e => setEmail(e.target.value)}
           required
+          autoFocus
         />
+        <label htmlFor="auth-password" className="sr-only">Password</label>
         <input
+        id="auth-password"
         className="px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 placeholder-gray-600"
           type="password"
           placeholder="Password"
@@ -72,7 +77,7 @@ export function AuthForm({ onGuest }) {
         </button>
       </p>
       <button onClick={onGuest} className="mt-8 text-white underline">Continue as guest</button>
-      {error && <p style={{color: 'red'}}>{error}</p>}
+      {error && <p role="alert" className="text-red-400">{error}</p>}
     </div>
   );
 }

@@ -368,6 +368,8 @@ useEffect(() => {
                 onClick={() => setShowFilters(!showFilters)}
                 className="w-10 h-10 flex items-center justify-center bg-gray-800/60 backdrop-blur-sm border border-gray-700 rounded-lg text-gray-300 hover:text-white hover:bg-gray-700/60 transition-all shadow-lg"
                 title="Filters"
+                aria-label="Filters"
+                aria-expanded={showFilters}
               >
                 <TbFilter />
               </button>
@@ -377,11 +379,12 @@ useEffect(() => {
                 onClick={() => setShowLoginModal(true)}
                 className="w-10 h-10 flex items-center justify-center bg-cyan-600 border border-cyan-700 rounded-lg text-white hover:bg-cyan-700 transition-all shadow-lg"
                 title="Login"
+                aria-label="Log in"
               >
                 <IoLogInOutline />
               </button>
             ): (
-              <button onClick={() => signOut(auth)} className="px-3 py-1 bg-gray-700 text-gray-300 rounded hover:bg-gray-600"><MdOutlineLogout /></button>
+              <button onClick={() => signOut(auth)} className="px-3 py-1 bg-gray-700 text-gray-300 rounded hover:bg-gray-600" aria-label="Log out"><MdOutlineLogout /></button>
             )}
           </div>
         </div>
@@ -389,14 +392,21 @@ useEffect(() => {
         {showLoginModal && (
           <div
             className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="login-modal-title"
             onClick={e => e.target === e.currentTarget && setShowLoginModal(false)}
           >
-            <div className="bg-gray-800/90 backdrop-blur-sm border border-gray-700 rounded-lg shadow-2xl p-6 w-full max-w-md">
+            <div
+              className="bg-gray-800/90 backdrop-blur-sm border border-gray-700 rounded-lg shadow-2xl p-6 w-full max-w-md"
+              onKeyDown={(e) => e.key === "Escape" && setShowLoginModal(false)}
+            >
               <div className="flex justify-between items-center mb-6">
-                <h3 className="text-xl font-semibold text-white">Login</h3>
+                <h3 id="login-modal-title" className="text-xl font-semibold text-white">Login</h3>
                 <button
                   onClick={() => setShowLoginModal(false)}
                   className="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-200 hover:bg-gray-700 rounded-full transition-all"
+                  aria-label="Close"
                 >
                   <IoCloseSharp />
                 </button>
@@ -533,7 +543,7 @@ useEffect(() => {
         <div className="space-y-2">
           {sortedTasks.length === 0 ? (
             <div className="bg-gray-800/40 backdrop-blur-sm border border-gray-700 rounded-lg shadow-xl p-8 text-center">
-              <div className="text-6xl mb-4">
+              <div className="text-6xl mb-4" aria-hidden="true">
                 {filterCategory === "Todas" ? "🎯" : "📂"}
               </div>
               <p className="text-gray-300 text-lg mb-2">
@@ -567,6 +577,7 @@ useEffect(() => {
                   <button
                     onClick={() => toggleTask(task.id, task.completed)}
                     disabled={isEditing}
+                    aria-label={task.completed ? "Mark as not completed" : "Mark as completed"}
                     className={`transition-all ${task.completed
                       ? "text-gray-500"
                       : isEditing
@@ -615,16 +626,18 @@ useEffect(() => {
                           {categoryStyle.icon}
                         </span>
 
-                        <span
-                          className={`transition-all cursor-pointer hover:text-cyan-300 ${task.completed
+                        <button
+                          type="button"
+                          onClick={() => startEditing(task)}
+                          disabled={task.completed}
+                          className={`text-left transition-all cursor-pointer hover:text-cyan-300 ${task.completed
                             ? "line-through text-gray-400"
                             : "text-gray-200"
                             }`}
-                          onClick={() => !task.completed && startEditing(task)}
-                          title="Haz clic para editar"
+                          aria-label={`Edit task: ${task.text}`}
                         >
                           {task.text}
-                        </span>
+                        </button>
                       </>
                     )}
                   </div>
@@ -637,6 +650,7 @@ useEffect(() => {
                           disabled={!editText.trim()}
                           className="w-8 h-8 flex items-center justify-center text-green-400 hover:text-green-300 hover:bg-green-500/10 rounded-full transition-all disabled:text-gray-600"
                           title="Guardar (Enter)"
+                          aria-label="Save"
                         >
                           <FaRegSave />
                         </button>
@@ -644,6 +658,7 @@ useEffect(() => {
                           onClick={cancelEditing}
                           className="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-300 hover:bg-gray-500/10 rounded-full transition-all"
                           title="Cancelar (Esc)"
+                          aria-label="Cancel"
                         >
                           <IoCloseSharp />
                         </button>
@@ -658,6 +673,7 @@ useEffect(() => {
                             : "text-gray-400 hover:text-cyan-400 hover:bg-cyan-500/10"
                             }`}
                           title="Editar tarea"
+                          aria-label="Edit task"
                         >
                           <MdOutlineEdit />
                         </button>
@@ -665,6 +681,7 @@ useEffect(() => {
                           onClick={() => deleteTask(task.id)}
                           className="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-red-400 hover:bg-red-500/10 rounded-full transition-all"
                           title="Eliminar tarea"
+                          aria-label="Delete task"
                         >
                           <FaRegTrashAlt />
                         </button>
@@ -682,6 +699,7 @@ useEffect(() => {
           onClick={() => setShowAddModal(true)}
           className="fixed bottom-6 right-6 w-14 h-14 bg-gradient-to-r from-cyan-500 to-blue-500 text-white rounded-full shadow-2xl hover:shadow-cyan-500/25 hover:scale-110 transition-all duration-200 flex items-center justify-center z-50"
           title="Add todododo"
+          aria-label="Add task"
         >
           <FaPlus />
         </button>
@@ -690,6 +708,9 @@ useEffect(() => {
         {showAddModal && (
           <div
             className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="add-modal-title"
             onClick={(e) =>
               e.target === e.currentTarget && setShowAddModal(false)
             }
@@ -699,10 +720,11 @@ useEffect(() => {
               onKeyDown={handleModalKeyPress}
             >
               <div className="flex justify-between items-center mb-6">
-                <h3 className="text-xl font-semibold text-white">New todododo</h3>
+                <h3 id="add-modal-title" className="text-xl font-semibold text-white">New todododo</h3>
                 <button
                   onClick={() => setShowAddModal(false)}
                   className="w-8 h-8 flex items-center justify-center text-gray-400 hover:text-gray-200 hover:bg-gray-700 rounded-full transition-all"
+                  aria-label="Close"
                 >
                   <IoCloseSharp />
                 </button>
@@ -717,6 +739,8 @@ useEffect(() => {
                     <button
                       key={category.name}
                       onClick={() => setSelectedCategory(category.name)}
+                      aria-label={category.name}
+                      aria-pressed={selectedCategory === category.name}
                       className={`p-2 rounded-full text-xl font-medium transition-all border ${selectedCategory === category.name
                         ? `${category.color} text-white shadow-lg`
                         : `${category.lightColor} ${category.textColor} hover:opacity-80 ${category.borderColor}`
@@ -729,10 +753,11 @@ useEffect(() => {
               </div>
 
               <div className="mb-6">
-                <label className="block text-sm font-medium text-gray-200 mb-2">
+                <label htmlFor="task-description" className="block text-sm font-medium text-gray-200 mb-2">
                   Description
                 </label>
                 <input
+                  id="task-description"
                   type="text"
                   value={newTask}
                   onChange={(e) => setNewTask(e.target.value)}
