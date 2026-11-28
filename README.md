@@ -1,38 +1,82 @@
-# todododo
+# Todododo
 
-Este proyecto es una aplicación web construida con React y Vite.
+A simple, installable task management app. Create "todododos", organize them by category, and keep them in sync with the cloud when you sign in.
 
-## Scripts principales
+## Features
 
-- `pnpm install` — Instala las dependencias
-- `pnpm run dev` — Inicia el servidor de desarrollo
-- `pnpm run build` — Compila la aplicación para producción
-- `pnpm run preview` — Previsualiza la build de producción
+- **Guest mode** — use the app right away without an account; tasks are stored in the browser's `localStorage`.
+- **Firebase authentication** — register and sign in with email and password.
+- **Cloud sync** — authenticated users store their tasks in Firestore and see changes in real time.
+- **Categories** — six predefined categories (Home, Work, Health, Economy, Studies, Others) with their own color and icon.
+- **Task management** — add, edit, delete and mark tasks as completed.
+- **Filtering and sorting** — filter by category, order by date or category, and move completed tasks to the bottom.
+- **Responsive and dark mode** — works on mobile, tablet and desktop with a dark-first design.
+- **Installable PWA** — add it to your home screen.
 
-## Requisitos
+## Tech stack
+
+- [React](https://react.dev/) 19 + [Vite](https://vitejs.dev/) 6
+- [Tailwind CSS](https://tailwindcss.com/) 4
+- [Firebase](https://firebase.google.com/) (Authentication + Firestore)
+- [react-icons](https://react-icons.github.io/react-icons/) and [lucide-react](https://lucide.dev/)
+- pnpm
+
+## Requirements
 
 - Node.js
-- pnpm (o npm/yarn, pero este proyecto usa pnpm por defecto)
+- pnpm
+- A Firebase project (for authentication and Firestore)
 
-## Cómo compilar y ejecutar
+## Environment variables
 
-1. Instala las dependencias:
-	```sh
-	pnpm install
-	```
-2. Inicia el servidor de desarrollo:
-	```sh
-	pnpm run dev
-	```
-3. Para compilar para producción:
-	```sh
-	pnpm run build
-	```
-4. Para previsualizar la build:
-	```sh
-	pnpm run preview
-	```
+The app reads the Firebase configuration from a `.env` file in the project root. Create it and fill in the values from **Firebase Console → Project settings → Your apps**:
+
+```sh
+VITE_API_KEY=
+VITE_AUTH_DOMAIN=
+VITE_PROJECT_ID=
+VITE_STORAGE_BUCKET=
+VITE_MESSAGING_SENDER_ID=
+VITE_APP_ID=
+```
+
+The `.env` file is already listed in `.gitignore`, so it will never be committed.
+
+## Getting started
+
+1. Install the dependencies:
+
+   ```sh
+   pnpm install
+   ```
+
+2. Create the `.env` file as described above.
+
+3. Start the development server:
+
+   ```sh
+   pnpm run dev
+   ```
+
+## Scripts
+
+- `pnpm install` — install dependencies
+- `pnpm run dev` — start the development server
+- `pnpm run build` — build for production
+- `pnpm run preview` — preview the production build
+- `pnpm run lint` — lint the codebase
+
+## Project structure
+
+```
+src/
+├── App.jsx        # main screen and task logic
+├── AuthForm.jsx   # sign in / register form
+├── firebase.js    # Firebase initialization
+├── main.jsx       # React entry point
+└── index.css      # global styles
+```
 
 ---
 
-Proyecto generado con [Vite](https://vitejs.dev/) y [React](https://react.dev/).
+Built with [Vite](https://vitejs.dev/) and [React](https://react.dev/).
