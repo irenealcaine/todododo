@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://todododo-irene.netlify.app/sitemap.xml

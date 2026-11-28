@@ -2,6 +2,8 @@
 
 A simple, installable task management app. Create "todododos", organize them by category, and keep them in sync with the cloud when you sign in.
 
+Live demo: [https://todododo-irene.netlify.app/](https://todododo-irene.netlify.app/)
+
 ## Features
 
 - **Guest mode** — use the app right away without an account; tasks are stored in the browser's `localStorage`.
@@ -65,6 +67,12 @@ The `.env` file is already listed in `.gitignore`, so it will never be committed
 - `pnpm run build` — build for production
 - `pnpm run preview` — preview the production build
 - `pnpm run lint` — lint the codebase
+
+## SEO
+
+The page ships with SEO metadata in `index.html`: a descriptive title and meta description, canonical URL, Open Graph and Twitter Card tags, and JSON-LD structured data (`WebApplication`). Crawling is configured via `public/robots.txt` and `public/sitemap.xml`.
+
+As a client-rendered SPA, on-page SEO is limited to these `<head>` metadata tags; static prerendering or SSR would be required to index content beyond the head.
 
 ## Project structure
 
